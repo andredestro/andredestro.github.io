@@ -18,6 +18,7 @@ const SiteAnalytics = (() => {
     : pagePath.startsWith("/setup/") ? "setup"
     : pagePath.startsWith("/produtos/") ? "video_products"
     : pagePath.startsWith("/privacy/") ? "privacy"
+    : pagePath.startsWith("/supptrack/") ? "app_landing"
     : "other");
   const pageContext = { page_path: pagePath, page_type: pageType };
   if (document.body.dataset.videoSlug) pageContext.video_slug = document.body.dataset.videoSlug;

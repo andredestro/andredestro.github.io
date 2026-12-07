@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SuppTrack — Vitamin &amp; Supplement Reminder</title>
+
+  <link rel="canonical" href="https://andredestro.github.io/supptrack/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/assets/apps/supptrack/icon.webp" />
+  <link rel="stylesheet" href="/assets/site.css" />
+
+  <meta name="description" content="SuppTrack reminds you to take your vitamins and supplements, logs each dose in one tap, and keeps your streaks and history in one place." />
+  <meta name="author" content="Andre Destro" />
+  <meta name="apple-itunes-app" content="app-id=6760776654" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://andredestro.github.io/supptrack/" />
+  <meta property="og:title" content="SuppTrack — your supplements, one tap away" />
+  <meta property="og:description" content="Reminders, progress and history for your daily supplement routine, in one place." />
+  <meta property="og:image" content="https://andredestro.github.io/assets/apps/supptrack/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SuppTrack — your supplements, one tap away" />
+  <meta name="twitter:description" content="Reminders, progress and history for your daily supplement routine, in one place." />
+  <meta name="twitter:image" content="https://andredestro.github.io/assets/apps/supptrack/og.png" />
+
+  <meta name="theme-color" content="#0B2A1D" />
+  <meta name="color-scheme" content="dark" />
+
+  <style>
+    /* SuppTrack brand: Deep Evergreen background, Vital Green accent. */
+    .supptrack-page {
+      --bg: #071C13;
+      --bg-elevated: #0E3324;
+      --surface: #164430;
+      --text: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.72);
+      --text-tertiary: rgba(255, 255, 255, 0.6);
+      --accent: #5EE08F;
+      --accent-hover: #7FE9A6;
+      --on-accent: #062114;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 62%, rgba(42, 125, 82, 0.55) 0%, rgba(36, 112, 74, 0) 100%),
+        radial-gradient(ellipse 130% 70% at 50% 0%, #14492f 0%, #0B2A1D 60%, #071C13 100%);
+      background-color: #071C13;
+    }
+    .supptrack-page .site-nav a:hover { color: var(--accent); }
+    .supptrack-page .primary-btn { color: var(--on-accent); }
+    .supptrack-page .cookie-banner .primary-btn { color: var(--text); }
+
+    .st-main { max-width: 1080px; margin: 0 auto; padding: 24px 24px 0; }
+    .st-hero { text-align: center; animation: fadeUp 0.7s ease-out; }
+    .st-brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .st-brand img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+    .st-brand span { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .st-hero h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin: 0 auto 18px;
+      max-width: 14ch;
+    }
+    .st-hero h1 em { font-style: normal; color: var(--accent); }
+    .st-hero .subtitle { max-width: 30ch; color: var(--text-secondary); }
+
+    .store-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 12px; }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      min-width: 210px; min-height: 60px; padding: 10px 22px 10px 18px;
+      border-radius: 16px; text-decoration: none; text-align: left;
+      color: var(--text); background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .store-btn svg { width: 26px; height: 26px; flex: none; }
+    .store-btn small { display: block; font-size: 12px; line-height: 1.2; opacity: 0.8; }
+    .store-btn strong { display: block; font-size: 19px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+    a.store-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    a.store-btn:active { transform: scale(0.97); }
+    a.store-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .store-btn.is-recommended {
+      background: var(--accent); color: var(--on-accent); border-color: transparent;
+      box-shadow: 0 12px 32px rgba(94, 224, 143, 0.25);
+    }
+    a.store-btn.is-recommended:hover { background: var(--accent-hover); }
+    .store-btn.is-soon { cursor: default; border-style: dashed; }
+    .store-btn.is-soon:not(.is-recommended) { color: var(--text-secondary); }
+    .store-btn.is-soon.is-recommended { background: rgba(94, 224, 143, 0.14); color: var(--text); border: 1px dashed var(--accent); box-shadow: none; }
+    .store-note { min-height: 1.5em; margin: 0; font-size: 14px; color: var(--text-tertiary); }
+
+    .st-stage { position: relative; max-width: 760px; height: clamp(440px, 70vw, 620px); margin: 40px auto 0; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+    .st-phone { position: absolute; left: 50%; top: 0; width: clamp(240px, 46vw, 340px); transform: translateX(-50%);
+      aspect-ratio: 1320 / 2868; padding: 10px; border-radius: 54px; background: #0d1110;
+      box-shadow: inset 0 0 0 2px #4a524e, 0 30px 80px rgba(0, 0, 0, 0.55); }
+    .st-phone img { display: block; width: 100%; height: 100%; border-radius: 45px; }
+    .st-chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px;
+      border-radius: 999px; font-size: 15px; font-weight: 600; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.96); color: #12422E; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .st-chip i { width: 28px; height: 28px; border-radius: 50%; background: #15703A; display: grid; place-items: center; }
+    .st-chip svg { width: 15px; height: 15px; }
+    .st-chip.c1 { left: 2%; top: 26%; } .st-chip.c2 { right: 2%; top: 46%; } .st-chip.c3 { left: 6%; top: 68%; }
+
+    .st-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+    .st-features li { padding: 24px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); }
+    .st-features h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.015em; }
+    .st-features p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+
+    .st-closing { text-align: center; margin: 72px 0 0; }
+    .st-closing h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; }
+    .st-closing p { margin: 0 auto; max-width: 34ch; color: var(--text-secondary); }
+    .supptrack-page .footer { max-width: 1080px; margin: 72px auto 0; padding: 32px 24px 48px; }
+    .st-legal a { color: var(--text-secondary); }
+
+    @media (max-width: 560px) {
+      .st-main { padding-top: 8px; }
+      .store-buttons { flex-direction: column; align-items: stretch; max-width: 320px; margin-left: auto; margin-right: auto; }
+      .store-btn { justify-content: center; }
+      .st-chip { font-size: 13px; padding: 8px 12px 8px 8px; }
+      .st-chip i { width: 24px; height: 24px; }
+      .st-chip.c1 { left: 0; } .st-chip.c2 { right: 0; } .st-chip.c3 { left: 2%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-hero { animation: none; }
+      .store-btn { transition: none; }
+    }
+  </style>
+</head>
+
+<body class="supptrack-page">
+<nav class="site-nav" aria-label="Main navigation"><a class="wordmark" href="/">André Destro<span class="brand-dot">.</span></a><div><a href="/apps/">Apps</a><a href="/setup/">Setup</a><a href="https://www.youtube.com/@afdestro" data-social-link="youtube">YouTube ↗</a></div></nav>
+
+  <main class="st-main">
+    <section class="st-hero" aria-labelledby="st-title">
+      <div class="st-brand"><img src="/assets/apps/supptrack/icon.webp" alt="" width="52" height="52" /><span>SuppTrack</span></div>
+      <h1 id="st-title">Your supplements, <em>one tap away.</em></h1>
+      <p class="subtitle">Reminders, progress and history for your daily routine, in one place.</p>
+
+      <div class="store-buttons" id="store-buttons">
+        <a class="store-btn" id="app-store-btn" data-store="app_store"
+           href="https://apps.apple.com/app/vitamin-reminder-supptrack/id6760776654?pt=75035800&amp;ct=supptrack_page&amp;mt=8"
+           target="_blank" rel="noopener" aria-label="Download SuppTrack on the App Store">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.93 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.45-3.7zM14.08 5.84c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <span class="store-btn is-soon" id="google-play-btn" data-store="google_play" role="note" aria-label="Google Play version coming soon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.4 2.2c-.25.27-.4.68-.4 1.2v17.2c0 .52.15.93.4 1.2l.07.06L14.1 12.2v-.22L4.47 2.14l-.07.06zM17.3 15.42l-3.2-3.21v-.22l3.2-3.21.07.04 3.8 2.16c1.08.62 1.08 1.62 0 2.24l-3.8 2.16-.07.04zM17.37 15.38 14.1 12.1 4.4 21.8c.36.38.95.43 1.62.05l11.35-6.47M17.37 8.82 6.02 2.35c-.67-.38-1.26-.33-1.62.05l9.7 9.7 3.27-3.28z"/></svg>
+          <span><small>Google Play</small><strong>Coming soon</strong></span>
+        </span>
+      </div>
+      <p class="store-note" id="store-note" aria-live="polite"></p>
+    </section>
+
+    <div class="st-stage">
+      <div class="st-phone"><img src="/assets/apps/supptrack/today.webp" width="660" height="1434" alt="SuppTrack's Today screen listing the day's supplements with doses to mark as taken." /></div>
+      <div class="st-chip c1" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Log a dose in 1 tap</div>
+      <div class="st-chip c2" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></i>Reminders right on time</div>
+      <div class="st-chip c3" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7z"/></svg></i>Daily streaks</div>
+    </div>
+
+    <ul class="st-features">
+      <li><h2>Log in one tap</h2><p>Mark each dose as taken right from the Today screen.</p></li>
+      <li><h2>Reminders on time</h2><p>Schedule reminders for every supplement, so nothing slips.</p></li>
+      <li><h2>Streaks and history</h2><p>See your progress day by day and keep the routine going.</p></li>
+    </ul>
+
+    <section class="st-closing" aria-labelledby="st-closing-title">
+      <h2 id="st-closing-title">Make supplements part of your day.</h2>
+      <p>Set reminders, track your daily doses and see your history in one place.</p>
+      <p class="st-legal"><a href="/app/SuppTrack/privacypolicy/">Privacy Policy</a> · <a href="/app/SuppTrack/support/">Support</a></p>
+    </section>
+  </main>
+
+  <footer class="footer" lang="en">
+    <nav class="links" aria-label="Footer links">
+      <a href="/">Home</a>
+      <a href="/apps/">Apps</a>
+      <a href="/setup/">Setup</a>
+      <a href="https://www.youtube.com/@afdestro" data-social-link="youtube">YouTube</a>
+      <a href="https://github.com/andredestro" data-social-link="github">GitHub</a>
+      <a href="https://www.linkedin.com/in/andredestro" data-social-link="linkedin">LinkedIn</a>
+      <a href="/privacy/">Privacy &amp; Cookies</a>
+      <button class="link-button" type="button" id="cookie-settings">Cookie Settings</button>
+    </nav>
+    <div>© 2026 André Destro</div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" lang="en" hidden>
+    <div>
+      <p class="cookie-title">Cookies &amp; privacy</p>
+      <p class="cookie-copy">
+        With your permission, I use analytics to understand visits and clicks on this website.
+      </p>
+    </div>
+    <div class="cookie-actions">
+      <button class="secondary-btn" type="button" id="decline-analytics">Decline</button>
+      <button class="primary-btn" type="button" id="accept-analytics">Accept</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // When the Android app launches, paste its Play Store URL here; the button becomes a link.
+      const googlePlayUrl = "";
+
+      const app = { id: "supp_track", name: "SuppTrack" };
+      const campaignToken = "supptrack_page";
+      const buttons = document.querySelector("#store-buttons");
+      const appStore = document.querySelector("#app-store-btn");
+      let googlePlay = document.querySelector("#google-play-btn");
+      const note = document.querySelector("#store-note");
+
+      if (googlePlayUrl) {
+        const link = document.createElement("a");
+        link.className = "store-btn";
+        link.id = googlePlay.id;
+        link.dataset.store = "google_play";
+        link.href = googlePlayUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", "Get SuppTrack on Google Play");
+        link.innerHTML = googlePlay.innerHTML.replace("<small>Google Play</small><strong>Coming soon</strong>", "<small>Get it on</small><strong>Google Play</strong>");
+        googlePlay.replaceWith(link);
+        googlePlay = link;
+      }
+
+      // iPadOS reports a Mac user agent; touch support tells them apart.
+      const ua = navigator.userAgent;
+      const platform = /android/i.test(ua) ? "android"
+        : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios"
+        : "other";
+
+      if (platform === "android") {
+        googlePlay.classList.add("is-recommended");
+        buttons.prepend(googlePlay);
+        if (!googlePlayUrl) note.textContent = "The Android version is on its way. Available now for iPhone.";
+      } else if (platform === "ios") {
+        appStore.classList.add("is-recommended");
+      } else {
+        appStore.classList.add("is-recommended");
+        if (!googlePlayUrl) note.textContent = "Available for iPhone. Android coming soon.";
+      }
+
+      buttons.addEventListener("click", event => {
+        const link = event.target.closest("a.store-btn");
+        if (!link || typeof SiteAnalytics === "undefined") return;
+        const url = new URL(link.href);
+        SiteAnalytics.trackEvent("app_download_click", {
+          app_id: app.id,
+          app_name: app.name,
+          store: link.dataset.store,
+          link_placement: "app_landing",
+          campaign_token: link.dataset.store === "app_store" ? campaignToken : "none",
+          destination_url: url.origin + url.pathname
+        });
+      });
+    })();
+  </script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>
