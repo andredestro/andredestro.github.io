@@ -15,6 +15,22 @@
         "fire-tv-stick-4k-plus"
       ]
     },
+    "tech-at-home": {
+      "language": "en",
+      "title": "Tech at home",
+      "description": "The technology and smart home products featured in the video, with shopping options for Portugal, Spain and Brazil.",
+      "products": [
+        "apple-macbook-pro-14-m5-pro",
+        "keychron-k3",
+        "logitech-mx-master-3s",
+        "logitech-mx-master-4",
+        "petlibro-rfid-feeder",
+        "petlibro-wireless-fountain",
+        "roborock-robot-vacuum",
+        "xiaomi-smart-air-fryer"
+      ],
+      "includeHomelab": true
+    },
     "homelab": {
       "language": "en",
       "title": "My homelab gear",

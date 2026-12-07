@@ -10,10 +10,12 @@ on:
         required: false
         type: string
         default: privacy-policy.html
+      # Policies land in the private source repository; its deploy workflow
+      # publishes them to the public site.
       dest-repo:
         required: false
         type: string
-        default: andredestro/andredestro.github.io
+        default: andredestro/andredestro.github.io-source
       dest-path:
         required: true
         type: string

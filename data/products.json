@@ -1,6 +1,16 @@
 {
   "products": [
     {
+      "id": "apple-macbook-pro-14-m5-pro",
+      "name": "Apple MacBook Pro 14-inch — M5 Pro, 24 GB, 1 TB",
+      "icon": "laptop",
+      "links": {
+        "amazonEs": "https://link.amazon/B0c6u2wkd",
+        "amazonBr": "https://link.amazon/B00hJ4fJu",
+        "mercadoLivre": "https://meli.la/1wVtWZr"
+      }
+    },
+    {
       "id": "xiaomi-g34wqi",
       "name": "XIAOMI Curved Gaming Monitor G34WQi",
       "icon": "monitor",
@@ -103,6 +113,25 @@
       "links": {
         "amazonEs": "https://amzn.to/44GNRXz",
         "mercadoLivre": "https://meli.la/2v5Y3fn"
+      }
+    },
+    {
+      "id": "roborock-robot-vacuum",
+      "name": "Roborock Robot Vacuum",
+      "icon": "robot-vacuum",
+      "links": {
+        "amazonEs": "https://link.amazon/B0iCSeVZA",
+        "amazonBr": "https://link.amazon/B09tS2h83",
+        "mercadoLivre": "https://meli.la/2RKP3Xa"
+      }
+    },
+    {
+      "id": "xiaomi-smart-air-fryer",
+      "name": "Xiaomi Smart Air Fryer",
+      "icon": "air-fryer",
+      "links": {
+        "amazonEs": "https://link.amazon/B031cwQFT",
+        "mercadoLivre": "https://meli.la/2qFwVnu"
       }
     },
     {

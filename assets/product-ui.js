@@ -6,6 +6,7 @@ const ProductUI = (() => {
   };
 
   const iconPaths = {
+    laptop: '<rect x="4" y="3" width="16" height="13" rx="2"/><path d="M2 16h20l-1 4H3l-1-4Z"/>',
     monitor: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
     dock: '<rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12h.01M11 12h6"/>',
     light: '<path d="M4 8h16M7 8l2-4h6l2 4M12 8v12M8 20h8"/>',
@@ -15,6 +16,8 @@ const ProductUI = (() => {
     charger: '<rect x="5" y="3" width="14" height="18" rx="4"/><path d="M9 3V1M15 3V1M13 8l-3 5h4l-3 5"/>',
     "pet-feeder": '<path d="M6 4h12l-1 9H7L6 4Z"/><path d="M4 20h16l-2-7H6l-2 7ZM9 8h6"/>',
     fountain: '<path d="M8 18c0-3 4-5 4-9 0 4 4 6 4 9a4 4 0 0 1-8 0Z"/><path d="M5 5h14M7 5v3h10V5"/>',
+    "robot-vacuum": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2"/><path d="M8 16h8M5 19l-2 2M19 19l2 2"/>',
+    "air-fryer": '<rect x="5" y="2" width="14" height="20" rx="4"/><path d="M5 10h14M9 6h.01M12 6h3M10 13h4v3h-4z"/>',
     switch: '<rect x="4" y="3" width="16" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M12 8V5"/>',
     fan: '<circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4 0-7 2-7 3 0 4 4 1 8M14 13c4 1 6 3 5 5-2 3-6 2-7-2M10 14c-3 3-6 3-7 1-1-3 2-6 6-4"/>',
     trimmer: '<path d="M8 3h8l-1 5H9L8 3ZM9 8h6l1 13H8L9 8Z"/><path d="M10 3V1M14 3V1M11 16h2"/>',
@@ -37,13 +40,14 @@ const ProductUI = (() => {
   }
 
   function createStoreLink(store, url, product) {
+    const storeName = storeNames[store] ?? store;
     const link = document.createElement("a");
     link.className = "store-link";
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener sponsored";
-    link.textContent = storeNames[store] ?? store;
-    link.setAttribute("aria-label", `${storeNames[store] ?? store}: ${product.name}`);
+    link.textContent = storeName;
+    link.setAttribute("aria-label", `${storeName}: ${product.name}`);
     link.addEventListener("click", () => {
       SiteAnalytics.trackEvent("product_link_click", {
         product_id: product.id,

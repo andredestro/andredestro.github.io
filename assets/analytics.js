@@ -30,6 +30,44 @@ const SiteAnalytics = (() => {
   const declineButton = document.querySelector("#decline-analytics");
   const settingsButton = document.querySelector("#cookie-settings");
 
+  let bannerTrigger = null;
+
+  // Shared banner markup predates these attributes; give every page an accessible region.
+  if (cookieBanner && !cookieBanner.hasAttribute("role")) {
+    cookieBanner.setAttribute("role", "region");
+    cookieBanner.setAttribute("aria-label", "Cookies & privacy");
+  }
+
+  function showBanner(trigger = null) {
+    if (!cookieBanner) return;
+    const stored = consent();
+    let status = cookieBanner.querySelector(".cookie-status");
+    if (stored === "granted" || stored === "denied") {
+      if (!status) {
+        status = document.createElement("span");
+        status.className = "cookie-status";
+        cookieBanner.querySelector(".cookie-copy")?.append(status);
+      }
+      status.textContent = ` Current choice: ${stored === "granted" ? "accepted" : "declined"}.`;
+    } else {
+      status?.remove();
+    }
+    cookieBanner.hidden = false;
+    document.documentElement.classList.add("has-cookie-banner");
+    if (trigger) {
+      bannerTrigger = trigger;
+      (stored === "granted" ? acceptButton : declineButton)?.focus();
+    }
+  }
+
+  function hideBanner() {
+    if (!cookieBanner) return;
+    cookieBanner.hidden = true;
+    document.documentElement.classList.remove("has-cookie-banner");
+    if (bannerTrigger && cookieBanner.contains(document.activeElement)) bannerTrigger.focus();
+    bannerTrigger = null;
+  }
+
   let memoryConsent = null;
   let analytics = null;
   let logAnalyticsEvent = null;
@@ -136,9 +174,7 @@ const SiteAnalytics = (() => {
   function setConsent(value) {
     const previous = consent();
     storeConsent(value);
-    if (cookieBanner) {
-      cookieBanner.hidden = true;
-    }
+    hideBanner();
     if (value === "granted") {
       initializeAnalytics();
       // Report the current rendered state, never replay pre-consent clicks.
@@ -155,10 +191,10 @@ const SiteAnalytics = (() => {
 
   acceptButton?.addEventListener("click", () => setConsent("granted"));
   declineButton?.addEventListener("click", () => setConsent("denied"));
-  settingsButton?.addEventListener("click", () => {
-    if (cookieBanner) {
-      cookieBanner.hidden = false;
-    }
+  settingsButton?.addEventListener("click", () => showBanner(settingsButton));
+  // Escape closes the banner without recording a choice, which leaves analytics off.
+  cookieBanner?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hideBanner();
   });
 
   function trackLoadState(key, name, params = {}) {
@@ -185,7 +221,7 @@ const SiteAnalytics = (() => {
       });
     } else if (link.protocol === "mailto:") {
       trackEvent("contact_click", { contact_method: "email", link_placement: placement });
-    } else if (link.origin === window.location.origin && !link.matches(".setup-cta")) {
+    } else if (link.origin === window.location.origin && !link.matches('.setup-cta[href="/setup/"]')) {
       trackEvent("navigation_click", { destination_path: link.pathname, link_placement: placement });
     }
   });
@@ -207,7 +243,7 @@ const SiteAnalytics = (() => {
     if (storedConsent === "granted") {
       initializeAnalytics();
     } else if (storedConsent !== "denied") {
-      cookieBanner.hidden = false;
+      showBanner();
     }
   }
 

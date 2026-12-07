@@ -73,7 +73,7 @@ async function renderVideoProducts() {
   }
 }
 
-document.querySelector(".setup-cta")?.addEventListener("click", () => {
+document.querySelector('.setup-cta[href="/setup/"]')?.addEventListener("click", () => {
   SiteAnalytics.trackEvent("setup_cta_click", {
     video_slug: videoSlug,
     link_placement: "content",

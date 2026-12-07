@@ -56,3 +56,38 @@ async function renderSetup() {
 }
 
 renderSetup();
+
+// Viewers who lost a video's description link land here; list every video product page first.
+const videosSection = document.querySelector("#setup-videos");
+
+async function renderVideoLinks() {
+  try {
+    const response = await fetch("/data/videos.json");
+    if (!response.ok) return;
+    const { videos } = await response.json();
+    const items = Object.entries(videos).map(([slug, video]) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "video-link";
+      link.href = `/produtos/${slug}/`;
+      const title = document.createElement("strong");
+      title.textContent = video.title;
+      const arrow = document.createElement("span");
+      arrow.className = "video-link-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+      link.append(title, arrow);
+      item.append(link);
+      return item;
+    });
+    if (!items.length) return;
+    videosSection.querySelector(".video-links").replaceChildren(...items);
+    videosSection.hidden = false;
+  } catch (error) {
+    console.warn("Video pages unavailable.", error);
+  }
+}
+
+if (videosSection) {
+  renderVideoLinks();
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My setup — Andre Destro</title>
+  <title>My setup — André Destro</title>
 
   <link rel="canonical" href="https://andredestro.github.io/setup/" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -11,11 +11,11 @@
   <link rel="stylesheet" href="/assets/site.css" />
 
   <meta name="description" content="The equipment in my desk setup, with shopping links for Portugal, Spain and Brazil." />
-  <meta name="author" content="Andre Destro" />
+  <meta name="author" content="André Destro" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://andredestro.github.io/setup/" />
-  <meta property="og:title" content="My setup — Andre Destro" />
+  <meta property="og:title" content="My setup — André Destro" />
   <meta property="og:description" content="The equipment and accessories I use for software development." />
   <meta property="og:image" content="https://andredestro.github.io/og-image.png" />
 
@@ -28,17 +28,16 @@
   <div class="container setup-container">
     <main>
       <header class="setup-header">
-        <div class="setup-hero-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="7" y="8" width="34" height="24" rx="4" />
-            <path d="M18 40h12M24 32v8M5 40h38" />
-          </svg>
-        </div>
         <h1>My setup</h1>
-        <p class="subtitle">The equipment and accessories I use for work every day.</p>
+        <p class="subtitle">Products from my videos, and the equipment and accessories I use for work every day.</p>
       </header>
 
-      <div id="setup-products" aria-live="polite"></div>
+      <section class="setup-section video-links-section" id="setup-videos" aria-labelledby="setup-videos-title" hidden>
+        <h2 class="setup-section-title" id="setup-videos-title">From my videos</h2>
+        <ul class="video-links"></ul>
+      </section>
+
+      <div id="setup-products" aria-live="polite"><p class="catalog-status">Loading products…</p></div>
 
       <p class="affiliate-note">
         Some links on this page are affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. Prices and availability may change.
