@@ -19,7 +19,6 @@ const SiteAnalytics = (() => {
     : pagePath.startsWith("/produtos/") ? "video_products"
     : pagePath.startsWith("/privacy/") ? "privacy"
     : pagePath.startsWith("/supptrack/") ? "app_landing"
-    : pagePath.startsWith("/services/") || pagePath.startsWith("/servicos/") ? "services"
     : "other");
   const pageContext = { page_path: pagePath, page_type: pageType };
   if (document.body.dataset.videoSlug) pageContext.video_slug = document.body.dataset.videoSlug;
@@ -208,7 +207,6 @@ const SiteAnalytics = (() => {
     if (link.closest(".site-nav")) return "header";
     if (link.closest(".footer")) return "footer";
     if (link.closest(".hub-grid")) return "home_cards";
-    if (link.closest(".home-hire")) return "home_cta";
     return "content";
   }
 
